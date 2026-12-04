@@ -302,4 +302,119 @@ async function init() {
     $("ask-result").textContent = "Pixel cannot classify examples until its vocabulary loads.";
   }
 }
+
+let neuralNetwork = null;
+function sigmoid(x) { return 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, x)))); }
+function softmax(values) {
+  const max = Math.max(...values);
+  const exps = values.map(v => Math.exp(v - max));
+  const sum = exps.reduce((a,b) => a + b, 0) || 1;
+  return exps.map(v => v / sum);
+}
+function trainNeuralNetwork() {
+  const docs = trainingDocuments().filter(d => state.concepts.some(c => c.id === d.label));
+  if (!docs.length) {
+    $("neural-status").textContent = "No labeled examples are available yet.";
+    return;
+  }
+  const vocab = [...new Set(docs.flatMap(d => tokens(d.text)))].sort();
+  const wordIndex = Object.fromEntries(vocab.map((w,i) => [w,i]));
+  const labels = state.concepts.map(c => c.id);
+  const hiddenCount = 12;
+  const rand = scale => (Math.random() - 0.5) * scale;
+  const w1 = Array.from({length:hiddenCount}, () => vocab.map(() => rand(0.18)));
+  const b1 = Array(hiddenCount).fill(0);
+  const w2 = Array.from({length:labels.length}, () => Array(hiddenCount).fill(0).map(() => rand(0.18)));
+  const b2 = Array(labels.length).fill(0);
+  const samples = docs.map(d => ({
+    x: vocab.map(word => tokens(d.text).includes(word) ? 1 : 0),
+    y: labels.indexOf(d.label)
+  }));
+  const rate = 0.08;
+  for (let epoch=0; epoch<90; epoch++) {
+    for (const sample of samples) {
+      const hidden = w1.map((weights,j) => sigmoid(weights.reduce((sum,w,i) => sum + w * sample.x[i], b1[j])));
+      const output = softmax(w2.map((weights,j) => weights.reduce((sum,w,i) => sum + w * hidden[i], b2[j])));
+      const outDelta = output.map((p,j) => p - (j === sample.y ? 1 : 0));
+      const hiddenDelta = hidden.map((h,i) => h * (1-h) * w2.reduce((sum,row,j) => sum + row[i] * outDelta[j], 0));
+      for (let j=0;j<labels.length;j++) {
+        for (let i=0;i<hiddenCount;i++) w2[j][i] -= rate * outDelta[j] * hidden[i];
+        b2[j] -= rate * outDelta[j];
+      }
+      for (let j=0;j<hiddenCount;j++) {
+        for (let i=0;i<vocab.length;i++) w1[j][i] -= rate * hiddenDelta[j] * sample.x[i];
+        b1[j] -= rate * hiddenDelta[j];
+      }
+    }
+  }
+  neuralNetwork = { vocab, wordIndex, labels, w1, b1, w2, b2, hiddenCount, sampleCount: samples.length };
+  $("neural-status").textContent = "Neural network trained on " + samples.length + " labeled examples, using " + vocab.length + " input features, " + hiddenCount + " hidden neurons, and " + labels.length + " output neurons.";
+  $("neural-status").className = "feedback good";
+  $("neuron-map").textContent = "Input layer: " + vocab.length + " word features  →  Hidden layer: " + hiddenCount + " artificial neurons  →  Output layer: " + labels.length + " concept neurons";
+}
+function runNeuralSignal() {
+  if (!neuralNetwork) {
+    $("neural-result").textContent = "Train the neural network first.";
+    return;
+  }
+  const text = $("neural-input").value.trim();
+  if (!text) {
+    $("neural-result").textContent = "Enter a sentence for Pixel's neural network.";
+    return;
+  }
+  const x = neuralNetwork.vocab.map(word => tokens(text).includes(word) ? 1 : 0);
+  const hidden = neuralNetwork.w1.map((weights,j) => sigmoid(weights.reduce((sum,w,i) => sum + w*x[i], neuralNetwork.b1[j])));
+  const output = softmax(neuralNetwork.w2.map((weights,j) => weights.reduce((sum,w,i) => sum + w*hidden[i], neuralNetwork.b2[j])));
+  const ranked = output.map((p,i) => ({id:neuralNetwork.labels[i],p})).sort((a,b) => b.p-a.p);
+  const winner = state.concepts.find(c => c.id === ranked[0].id);
+  $("neural-result").textContent = "Pixel's neural network predicts: " + (winner?.word || ranked[0].id) + " (" + Math.round(ranked[0].p*100) + "% model score).";
+  const host = $("neural-activity");
+  host.replaceChildren();
+  const title = document.createElement("strong");
+  title.textContent = "Hidden neuron activity";
+  host.append(title);
+  hidden.forEach((value,i) => {
+    const row = document.createElement("div");
+    row.className = "neuron-row";
+    const label = document.createElement("span");
+    label.textContent = "Neuron " + (i+1);
+    const track = document.createElement("div");
+    track.className = "neuron-track";
+    const fill = document.createElement("div");
+    fill.className = "neuron-fill";
+    fill.style.width = Math.round(value*100) + "%";
+    track.append(fill);
+    const percent = document.createElement("span");
+    percent.textContent = Math.round(value*100) + "%";
+    row.append(label,track,percent);
+    host.append(row);
+  });
+  const outputTitle = document.createElement("strong");
+  outputTitle.textContent = "Concept output signals";
+  host.append(outputTitle);
+  ranked.slice(0,3).forEach(item => {
+    const concept = state.concepts.find(c => c.id === item.id);
+    const row = document.createElement("div");
+    row.className = "neuron-row";
+    const label = document.createElement("span");
+    label.textContent = concept?.word || item.id;
+    const track = document.createElement("div");
+    track.className = "neuron-track";
+    const fill = document.createElement("div");
+    fill.className = "neuron-fill";
+    fill.style.width = Math.round(item.p*100) + "%";
+    track.append(fill);
+    const percent = document.createElement("span");
+    percent.textContent = Math.round(item.p*100) + "%";
+    row.append(label,track,percent);
+    host.append(row);
+  });
+}
+
+function wireNeuralButtons() {
+  $("neural-train-button").addEventListener("click", trainNeuralNetwork);
+  $("neural-run-button").addEventListener("click", runNeuralSignal);
+}
+wireNeuralButtons();
+
 init();
