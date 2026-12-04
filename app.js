@@ -190,30 +190,49 @@ function move(n) {
   state.index = Math.max(0, Math.min(state.concepts.length - 1, state.index + n));
   showWord();
 }
+function wireButtons() {
+  // Attach handlers immediately so a slow or failed vocabulary request never leaves dead buttons.
+  $("train-button").addEventListener("click", () => {
+    if (!state.concepts.length) {
+      $("model-status").textContent = "Pixel is still loading its vocabulary. Try again in a moment.";
+      return;
+    }
+    trainModel();
+  });
+  $("test-button").addEventListener("click", nextTest);
+  $("ask-button").addEventListener("click", askPixel);
+  $("teach-button").addEventListener("click", teachPixel);
+  $("previous").addEventListener("click", () => {
+    if (state.concepts.length) move(-1);
+  });
+  $("next").addEventListener("click", () => {
+    if (state.concepts.length) move(1);
+  });
+}
 async function init() {
   load();
+  wireButtons();
   try {
-    const response = await fetch("data/vocabulary.json");
-    if (!response.ok) throw new Error("Vocabulary file could not be loaded.");
-    state.concepts = (await response.json()).concepts || [];
-    if (!state.concepts.length) throw new Error("No vocabulary entries found.");
+    const vocabularyUrl = new URL("data/vocabulary.json", document.baseURI);
+    const response = await fetch(vocabularyUrl.toString(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Vocabulary request failed (HTTP " + response.status + ").");
+    const data = await response.json();
+    state.concepts = Array.isArray(data.concepts) ? data.concepts : [];
+    if (!state.concepts.length) throw new Error("The vocabulary file loaded, but it contains no word categories.");
     $("teach-label").replaceChildren(...state.concepts.map(c => {
       const option = document.createElement("option");
       option.value = c.id; option.textContent = c.word; return option;
     }));
     showWord();
     updateStats();
-    $("train-button").onclick = trainModel;
-    $("test-button").onclick = nextTest;
-    $("ask-button").onclick = askPixel;
-    $("teach-button").onclick = teachPixel;
-    $("previous").onclick = () => move(-1);
-    $("next").onclick = () => move(1);
     trainModel();
   } catch (error) {
     $("word").textContent = "Could not load vocabulary";
     $("definition").textContent = error.message;
-    $("model-status").textContent = "Open this project through GitHub Pages or a web server, not as a local file.";
+    $("model-status").textContent = "Pixel could not start. Refresh the page; if this continues, check that data/vocabulary.json is published with the site.";
+    $("model-status").className = "feedback bad";
+    $("test-prompt").textContent = "Pixel cannot run tests until its vocabulary loads.";
+    $("ask-result").textContent = "Pixel cannot classify examples until its vocabulary loads.";
   }
 }
 init();
