@@ -140,6 +140,7 @@ function nextTest() {
   const answer = state.concepts.find(c => c.id === sample.answer);
   const isCorrect = guess.id === sample.answer;
   state.attempts++;
+  let recoveredPoint = false;
   if (isCorrect) {
     state.correct++;
     state.streak++;
@@ -147,6 +148,7 @@ function nextTest() {
       state.pendingRecoveries--;
       state.accountabilityPoints++;
       state.recoveries++;
+      recoveredPoint = true;
     }
   } else {
     state.mistakes++;
@@ -158,8 +160,7 @@ function nextTest() {
   updateStats();
   $("test-prompt").textContent = "Test sentence: “" + sample.text + "”";
   const accountabilityMessage = isCorrect
-    ? (state.pendingRecoveries >= 0 && state.recoveries > 0 && state.recoveries === state.mistakes - state.pendingRecoveries
-      ? " Point recovered! Nice correction."
+    ? (recoveredPoint ? " Point recovered! Nice correction."
       : " Correct prediction — keep the streak alive!")
     : " -1 accountability point. Pixel should review the correct label: " + answer.word + ". A correct answer on a later test can recover one point.";
   $("test-result").textContent = "Pixel predicts: " + concept.word + " (" + Math.round(guess.probability * 100) + "% model confidence). Correct label: " + answer.word + ". " + (isCorrect ? "Pixel got this one right." : "This one needs improvement.") + accountabilityMessage;
