@@ -1,7 +1,8 @@
 const state = {
   concepts: [], index: 0, model: null, corrections: [],
   testQueue: [], testIndex: 0, correct: 0, attempts: 0,
-  accountabilityPoints: 10, mistakes: 0, streak: 0, pendingRecoveries: 0, recoveries: 0
+  accountabilityPoints: 10, mistakes: 0, streak: 0, pendingRecoveries: 0, recoveries: 0,
+  memory: [], mistakeLog: []
 };
 const $ = id => document.getElementById(id);
 const KEY = "pixel-dust-wordlab-learning-v1";
@@ -18,10 +19,13 @@ function load() {
     state.streak = Number(saved.streak) || 0;
     state.pendingRecoveries = Number(saved.pendingRecoveries) || 0;
     state.recoveries = Number(saved.recoveries) || 0;
+    state.memory = Array.isArray(saved.memory) ? saved.memory : [];
+    state.mistakeLog = Array.isArray(saved.mistakeLog) ? saved.mistakeLog : [];
   } catch {
     state.corrections = []; state.correct = 0; state.attempts = 0;
     state.accountabilityPoints = 10; state.mistakes = 0; state.streak = 0;
     state.pendingRecoveries = 0; state.recoveries = 0;
+    state.memory = []; state.mistakeLog = [];
   }
 }
 function save() {
@@ -29,9 +33,41 @@ function save() {
     localStorage.setItem(KEY, JSON.stringify({
       corrections: state.corrections, correct: state.correct, attempts: state.attempts,
       accountabilityPoints: state.accountabilityPoints, mistakes: state.mistakes,
-      streak: state.streak, pendingRecoveries: state.pendingRecoveries, recoveries: state.recoveries
+      streak: state.streak, pendingRecoveries: state.pendingRecoveries, recoveries: state.recoveries,
+      memory: state.memory, mistakeLog: state.mistakeLog
     }));
   } catch {}
+}
+function renderMemory() {
+  $("memory-learned-count").textContent = state.memory.length;
+  $("memory-mistake-count").textContent = state.mistakeLog.length;
+  const list = $("memory-list");
+  list.replaceChildren();
+  const entries = [
+    ...state.memory.map(item => ({ ...item, kind: "Learned" })),
+    ...state.mistakeLog.map(item => ({ ...item, kind: "Mistake" }))
+  ].sort((a,b) => (b.savedAt || 0) - (a.savedAt || 0)).slice(0, 8);
+  if (!entries.length) {
+    const empty = document.createElement("p");
+    empty.className = "fine-print";
+    empty.textContent = "Pixel's memory is empty so far. Teach it an example or run a test to start building memories.";
+    list.append(empty);
+    return;
+  }
+  for (const item of entries) {
+    const card = document.createElement("div");
+    card.className = "memory-entry";
+    const heading = document.createElement("strong");
+    heading.textContent = item.kind + (item.label ? " · " + item.label : "");
+    const detail = document.createElement("p");
+    detail.textContent = item.text || "";
+    const note = document.createElement("span");
+    note.textContent = item.kind === "Mistake"
+      ? "Pixel guessed " + (item.guess || "unknown") + " · correct label: " + (item.answer || "unknown")
+      : "Added to Pixel's training examples";
+    card.append(heading, detail, note);
+    list.append(card);
+  }
 }
 function tokens(text) {
   return (String(text).toLowerCase().match(/[a-z']+/g) || [])
@@ -99,6 +135,7 @@ function updateStats() {
   $("recovery-status").textContent = state.pendingRecoveries
     ? state.pendingRecoveries + " point(s) waiting to be recovered. Get the next test right to earn one back."
     : "No points waiting to be recovered. Keep your streak going!";
+  renderMemory();
   $("progress-fill").style.width = (state.attempts ? state.correct / state.attempts * 100 : 0) + "%";
 }
 function showWord() {
@@ -155,6 +192,10 @@ function nextTest() {
     state.streak = 0;
     state.accountabilityPoints--;
     state.pendingRecoveries++;
+    state.mistakeLog.push({
+      text: sample.text, guess: concept.word, answer: answer.word,
+      label: sample.answer, savedAt: Date.now()
+    });
   }
   save();
   updateStats();
@@ -181,8 +222,13 @@ function teachPixel() {
   const label = $("teach-label").value;
   if (!text) { $("ask-result").textContent = "Type an example first, then choose what it means."; return; }
   state.corrections.push({ text, label });
+  state.memory.push({
+    text, label: state.concepts.find(c => c.id === label)?.word || label,
+    savedAt: Date.now()
+  });
   save();
   trainModel();
+  renderMemory();
   $("ask-result").textContent = "Pixel learned one new labeled example for “" + (state.concepts.find(c => c.id === label)?.word || label) + "”. Try asking it again!";
   $("ask-result").className = "feedback good";
 }
