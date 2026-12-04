@@ -13,7 +13,7 @@ function quiz(){
  $("question").textContent="Pixel's turn: which saved meaning belongs to “"+c.word+"”?";
  const opts=shuffle([c,...shuffle(state.concepts.filter(x=>x.id!==c.id)).slice(0,3)]);
  const choices=$("choices");choices.replaceChildren();
- opts.forEach(item=>{const card=document.createElement("div");card.className="choice";card.textContent=item.definitions?.[0]||item.word;card.dataset.conceptId=item.id;choices.appendChild(card)});
+ opts.forEach(item=>{const card=document.createElement("div");card.className="choice";card.textContent=item.definitions?.[0]||item.word;card.dataset.conceptId=item.id;card.style.padding="12px 14px";card.style.borderRadius="12px";choices.appendChild(card)});
  $("feedback").className="feedback";
  $("feedback").textContent="Pixel is checking its saved word bank…";
  $("next-question").textContent=state.index===state.concepts.length-1?"Restart quiz":"Next question";
@@ -32,7 +32,7 @@ function pixelRecall(concept,options){
  if(ok){
    state.correct++;
    state.stats[concept.id].correct++;
-   $("feedback").textContent="Pixel matched “"+concept.word+"” with its saved meaning: "+savedMeaning;
+   $("feedback").textContent="Pixel matched “"+concept.word+"” with its saved meaning: "+savedMeaning+" This is a saved-word lookup demo, not yet a trained learning model.";
    $("feedback").className="feedback good";
    const card=[...$("choices").children].find(el=>el.dataset.conceptId===chosen.id);
    if(card)card.classList.add("correct");
