@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "project": "Pixel Dust",
-  "note": "Starter teaching examples only; this is not an exhaustive dictionary or a trained model.",
+  "note": "Small supervised-learning starter dataset. Pixel trains a simple text classifier from labeled examples; this is a software experiment, not a biological fly brain.",
   "concepts": [
     {
       "id": "apple",
@@ -15,14 +15,24 @@
       ],
       "visual_search_terms": [
         "red apple",
-        "green apple",
-        "apple cut in half"
+        "green apple"
       ],
       "related": [
         "fruit",
         "food"
       ],
-      "difficulty": 1
+      "difficulty": 1,
+      "training_examples": [
+        "A crunchy fruit that can be red or green.",
+        "An apple tree grows these sweet round fruits.",
+        "She packed a piece of fruit for lunch.",
+        "The snack was a juicy orchard fruit.",
+        "He sliced the fruit and put it in a pie."
+      ],
+      "test_examples": [
+        "A farmer picked these from the orchard.",
+        "The fruit was crisp, sweet, and had a peel."
+      ]
     },
     {
       "id": "dog",
@@ -36,14 +46,24 @@
       ],
       "visual_search_terms": [
         "dog standing",
-        "dog running",
-        "different dog breeds"
+        "dog running"
       ],
       "related": [
         "animal",
         "pet"
       ],
-      "difficulty": 1
+      "difficulty": 1,
+      "training_examples": [
+        "A furry pet that barks and wags its tail.",
+        "The puppy followed its owner on a walk.",
+        "This loyal animal can learn tricks.",
+        "A canine companion lives with the family.",
+        "The pet chased a ball across the yard."
+      ],
+      "test_examples": [
+        "The animal woofed when someone came to the door.",
+        "A puppy curled up beside its owner."
+      ]
     },
     {
       "id": "bicycle",
@@ -63,7 +83,18 @@
         "vehicle",
         "transport"
       ],
-      "difficulty": 1
+      "difficulty": 1,
+      "training_examples": [
+        "A two wheeled vehicle powered by pedaling.",
+        "You steer this ride using handlebars.",
+        "She rode her bike along the trail.",
+        "A cyclist uses pedals to move this vehicle.",
+        "The transport has a seat, chain, and two wheels."
+      ],
+      "test_examples": [
+        "He balanced on two wheels while pushing the pedals.",
+        "She locked her bike outside the school."
+      ]
     },
     {
       "id": "chair",
@@ -77,14 +108,24 @@
       ],
       "visual_search_terms": [
         "wooden chair",
-        "office chair",
-        "chair side view"
+        "office chair"
       ],
       "related": [
         "furniture",
         "sit"
       ],
-      "difficulty": 1
+      "difficulty": 1,
+      "training_examples": [
+        "A piece of furniture you sit on.",
+        "The seat has legs and may have a backrest.",
+        "Pull up a place to sit at the table.",
+        "The student sat on this classroom furniture.",
+        "An armchair is a comfortable kind of seat."
+      ],
+      "test_examples": [
+        "Grandpa rested on the wooden seat.",
+        "Please take a seat beside the desk."
+      ]
     },
     {
       "id": "red",
@@ -104,7 +145,18 @@
         "color",
         "blue"
       ],
-      "difficulty": 1
+      "difficulty": 1,
+      "training_examples": [
+        "The color of a ripe tomato.",
+        "A ruby is usually this bright color.",
+        "Stop signs are often this color.",
+        "Strawberries can have this strong warm color.",
+        "The opposite color word here is blue."
+      ],
+      "test_examples": [
+        "The fire truck was painted this bright shade.",
+        "A ripe cherry can be this color."
+      ]
     },
     {
       "id": "blue",
@@ -124,7 +176,18 @@
         "color",
         "red"
       ],
-      "difficulty": 1
+      "difficulty": 1,
+      "training_examples": [
+        "The color of a clear daytime sky.",
+        "A sapphire is often this color.",
+        "The ocean can look this cool color.",
+        "Jeans are often dyed this color.",
+        "The opposite color word here is red."
+      ],
+      "test_examples": [
+        "A clear summer sky has this shade.",
+        "Many blueberries have this deep color."
+      ]
     },
     {
       "id": "run",
@@ -144,7 +207,18 @@
         "move",
         "walk"
       ],
-      "difficulty": 1
+      "difficulty": 1,
+      "training_examples": [
+        "To move quickly using your legs and feet.",
+        "A person might do this to catch a bus.",
+        "The athlete sprinted around the track.",
+        "This action is faster than walking.",
+        "The dog raced across the grass."
+      ],
+      "test_examples": [
+        "She hurried on foot toward the finish line.",
+        "The children dashed across the playground."
+      ]
     },
     {
       "id": "happiness",
@@ -161,7 +235,18 @@
         "emotion",
         "joy"
       ],
-      "difficulty": 2
+      "difficulty": 2,
+      "training_examples": [
+        "A positive feeling of joy and contentment.",
+        "The emotion you feel when something wonderful happens.",
+        "Smiling after good news can show this feeling.",
+        "A sense of delight and being pleased.",
+        "The opposite of sadness is often described this way."
+      ],
+      "test_examples": [
+        "He felt cheerful after hearing the good news.",
+        "Her delight at the surprise was easy to see."
+      ]
     }
   ]
 }
