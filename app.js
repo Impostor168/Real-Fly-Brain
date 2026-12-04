@@ -138,6 +138,26 @@ function updateStats() {
   renderMemory();
   $("progress-fill").style.width = (state.attempts ? state.correct / state.attempts * 100 : 0) + "%";
 }
+function renderConnections(concept) {
+  const host = $("word-connections");
+  host.replaceChildren();
+  const heading = document.createElement("strong");
+  heading.textContent = "Connected ideas";
+  host.append(heading);
+  const links = concept.connections || [];
+  if (!links.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No connections added yet.";
+    host.append(empty);
+    return;
+  }
+  for (const link of links) {
+    const chip = document.createElement("span");
+    chip.className = "connection-chip";
+    chip.textContent = link.type + " → " + link.target;
+    host.append(chip);
+  }
+}
 function showWord() {
   const c = state.concepts[state.index];
   $("word-position").textContent = "Word " + (state.index + 1) + " of " + state.concepts.length;
@@ -148,6 +168,7 @@ function showWord() {
   const icons = { apple:"🍎", dog:"🐕", bicycle:"🚲", chair:"🪑", red:"🟥", blue:"🟦", run:"🏃", happiness:"😊" };
   $("visual").textContent = icons[c.id] || "🧩";
   $("visual-note").textContent = "Training examples: " + (c.training_examples || []).length + " · Test examples: " + (c.test_examples || []).length;
+  renderConnections(c);
   $("previous").disabled = state.index === 0;
   $("next").disabled = state.index === state.concepts.length - 1;
 }
