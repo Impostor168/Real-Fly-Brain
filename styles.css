@@ -8,3 +8,7 @@
 .memory-entry strong,.memory-entry span{display:block}
 .memory-entry p{margin:6px 0;color:var(--text)}
 .memory-entry span{font-size:.78rem;color:var(--muted)}
+
+.word-connections{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.word-connections>strong{width:100%;font-size:.9rem;color:var(--accent)}
+.connection-chip{display:inline-flex;align-items:center;border:1px solid #52617a;background:#101a2b;color:var(--text);border-radius:999px;padding:6px 10px;font-size:.8rem}
