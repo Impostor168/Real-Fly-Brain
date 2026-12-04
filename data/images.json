@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "note": "No third-party image files are included yet. Add assets only after confirming reuse rights.",
+  "images": [],
+  "required_fields": [
+    "concept_id",
+    "asset_path_or_url",
+    "source_title",
+    "source_url",
+    "creator",
+    "license_name",
+    "license_url",
+    "attribution_text"
+  ]
+}
