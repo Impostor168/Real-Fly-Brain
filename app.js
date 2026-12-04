@@ -1,38 +1,88 @@
 const state = {
-  concepts: [], index: 0, running: false, stats: {}, correct: 0, attempts: 0
+  concepts: [], index: 0, model: null, corrections: [],
+  testQueue: [], testIndex: 0, correct: 0, attempts: 0
 };
 const $ = id => document.getElementById(id);
-const icons = { apple:"🍎", dog:"🐕", bicycle:"🚲", chair:"🪑", red:"🟥", blue:"🟦", run:"🏃", happiness:"😊" };
-const KEY = "pixel-dust-wordlab-pixel-recall-v2";
+const KEY = "pixel-dust-wordlab-learning-v1";
+const STOP = new Set(["a","an","the","and","or","is","are","was","were","to","of","on","in","at","for","with","this","that","it","you","your","can","be","has","have","had","he","she","they","we","i","these","those","his","her","their","its","from","as","by"]);
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-    state.stats = saved.stats || {};
+    state.corrections = Array.isArray(saved.corrections) ? saved.corrections : [];
     state.correct = Number(saved.correct) || 0;
     state.attempts = Number(saved.attempts) || 0;
   } catch {
-    state.stats = {};
-    state.correct = 0;
-    state.attempts = 0;
+    state.corrections = []; state.correct = 0; state.attempts = 0;
   }
 }
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify({
-      stats: state.stats, correct: state.correct, attempts: state.attempts
+      corrections: state.corrections, correct: state.correct, attempts: state.attempts
     }));
   } catch {}
 }
-function progress() {
-  const done = Object.values(state.stats).filter(x => x.attempts > 0).length;
-  const total = state.concepts.length;
-  $("progress-count").textContent = done + " / " + total + " checked";
-  $("progress-fill").style.width = (total ? done / total * 100 : 0) + "%";
-  $("stat-practiced").textContent = done;
+function tokens(text) {
+  return (String(text).toLowerCase().match(/[a-z']+/g) || [])
+    .filter(word => word.length > 1 && !STOP.has(word));
+}
+function trainingDocuments() {
+  const docs = [];
+  for (const concept of state.concepts) {
+    for (const example of (concept.training_examples || [])) {
+      docs.push({ label: concept.id, text: example });
+    }
+  }
+  return docs.concat(state.corrections);
+}
+function trainModel() {
+  const docs = trainingDocuments();
+  const model = { labels: {}, vocabulary: new Set(), totalDocs: docs.length };
+  for (const concept of state.concepts) {
+    model.labels[concept.id] = { docs: 0, total: 0, counts: {} };
+  }
+  for (const doc of docs) {
+    const bucket = model.labels[doc.label];
+    if (!bucket) continue;
+    bucket.docs++;
+    for (const token of tokens(doc.text)) {
+      model.vocabulary.add(token);
+      bucket.counts[token] = (bucket.counts[token] || 0) + 1;
+      bucket.total++;
+    }
+  }
+  model.vocabSize = Math.max(1, model.vocabulary.size);
+  state.model = model;
+  $("model-status").textContent = "Trained on " + docs.length + " labeled examples · " + model.vocabSize + " distinct words";
+  $("model-status").className = "feedback good";
+  $("stat-practiced").textContent = state.concepts.length;
+}
+function predict(text) {
+  if (!state.model) return null;
+  const words = tokens(text);
+  const labels = Object.entries(state.model.labels);
+  const scores = labels.map(([id, bucket]) => {
+    const prior = Math.log((bucket.docs + 1) / (state.model.totalDocs + labels.length));
+    let score = prior;
+    for (const word of words) {
+      score += Math.log(((bucket.counts[word] || 0) + 1) / (bucket.total + state.model.vocabSize));
+    }
+    return { id, score };
+  });
+  const max = Math.max(...scores.map(x => x.score));
+  const exp = scores.map(x => ({ ...x, probability: Math.exp(x.score - max) }));
+  const sum = exp.reduce((n, x) => n + x.probability, 0) || 1;
+  exp.forEach(x => x.probability /= sum);
+  exp.sort((a,b) => b.probability - a.probability);
+  return exp;
+}
+function updateStats() {
   $("stat-correct").textContent = state.correct;
   $("stat-accuracy").textContent = state.attempts
     ? Math.round(state.correct / state.attempts * 100) + "%" : "—";
+  $("progress-count").textContent = state.attempts + " test examples checked";
+  $("progress-fill").style.width = (state.attempts ? state.correct / state.attempts * 100 : 0) + "%";
 }
 function showWord() {
   const c = state.concepts[state.index];
@@ -41,101 +91,68 @@ function showWord() {
   $("part-of-speech").textContent = (c.part_of_speech || "word").toUpperCase();
   $("definition").textContent = c.definitions?.[0] || "Definition coming soon.";
   $("example").textContent = c.examples?.[0] || "";
+  const icons = { apple:"🍎", dog:"🐕", bicycle:"🚲", chair:"🪑", red:"🟥", blue:"🟦", run:"🏃", happiness:"😊" };
   $("visual").textContent = icons[c.id] || "🧩";
-  $("visual-note").textContent = c.visual_search_terms?.length
-    ? "Image references planned: " + c.visual_search_terms.join(", ")
-    : "Abstract idea: use examples and context. Licensed image examples are not added yet.";
-  $("previous").disabled = state.index === 0 || state.running;
-  $("next").disabled = state.index === state.concepts.length - 1 || state.running;
+  $("visual-note").textContent = "Training examples: " + (c.training_examples || []).length + " · Test examples: " + (c.test_examples || []).length;
+  $("previous").disabled = state.index === 0;
+  $("next").disabled = state.index === state.concepts.length - 1;
 }
 function shuffle(items) {
   const a = [...items];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [a[i],a[j]] = [a[j],a[i]];
   }
   return a;
 }
-function delay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-function prepareQuiz() {
-  const c = state.concepts[state.index];
-  const options = shuffle([c, ...shuffle(state.concepts.filter(x => x.id !== c.id)).slice(0, 3)]);
-  const choices = $("choices");
-  choices.replaceChildren();
-  options.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "choice";
-    card.textContent = item.definitions?.[0] || item.word;
-    card.dataset.conceptId = item.id;
-    card.style.padding = "12px 14px";
-    card.style.borderRadius = "12px";
-    choices.appendChild(card);
-  });
-  $("question").textContent = "Pixel is getting ready to learn about “" + c.word + "”.";
-  $("feedback").className = "feedback";
-  $("feedback").textContent = "Tap Start Learning and Pixel will go through the words automatically.";
-  return options;
-}
-function pixelRecall(concept, options) {
-  const savedConcept = state.concepts.find(item => item.id === concept.id);
-  const savedMeaning = savedConcept?.definitions?.[0];
-  const chosen = options.find(item => item.definitions?.[0] === savedMeaning);
-  const card = [...$("choices").children].find(el => el.dataset.conceptId === chosen?.id);
+function nextTest() {
+  if (!state.model) {
+    $("test-prompt").textContent = "Train Pixel first, then test its predictions.";
+    return;
+  }
+  if (!state.testQueue.length || state.testIndex >= state.testQueue.length) {
+    state.testQueue = shuffle(state.concepts.flatMap(c =>
+      (c.test_examples || []).map(text => ({ text, answer: c.id }))
+    ));
+    state.testIndex = 0;
+  }
+  const sample = state.testQueue[state.testIndex++];
+  const result = predict(sample.text);
+  const guess = result[0];
+  const concept = state.concepts.find(c => c.id === guess.id);
+  const answer = state.concepts.find(c => c.id === sample.answer);
+  const isCorrect = guess.id === sample.answer;
   state.attempts++;
-  state.stats[concept.id] ??= { attempts: 0, correct: 0 };
-  state.stats[concept.id].attempts++;
-  if (chosen) {
-    state.correct++;
-    state.stats[concept.id].correct++;
-    if (card) card.classList.add("correct");
-    $("feedback").textContent = "Pixel matched “" + concept.word + "” with its saved meaning: " + savedMeaning;
-    $("feedback").className = "feedback good";
-  } else {
-    $("feedback").textContent = "Pixel could not find a saved meaning for this word yet.";
-    $("feedback").className = "feedback bad";
-  }
+  if (isCorrect) state.correct++;
   save();
-  progress();
+  updateStats();
+  $("test-prompt").textContent = "Test sentence: “" + sample.text + "”";
+  $("test-result").textContent = "Pixel predicts: " + concept.word + " (" + Math.round(guess.probability * 100) + "% model confidence). Correct label: " + answer.word + ". " + (isCorrect ? "Pixel got this one right." : "This one needs improvement.");
+  $("test-result").className = "feedback " + (isCorrect ? "good" : "bad");
 }
-async function startLearning() {
-  if (state.running) return;
-  state.running = true;
-  const button = $("let-pixel-answer");
-  button.disabled = true;
-  button.textContent = "Pixel is learning…";
-  $("previous").disabled = true;
-  $("next").disabled = true;
-  $("next-question").disabled = true;
-  for (let i = state.index; i < state.concepts.length; i++) {
-    state.index = i;
-    showWord();
-    const options = prepareQuiz();
-    const concept = state.concepts[i];
-    $("question").textContent = "Pixel is studying the word “" + concept.word + "”…";
-    await delay(900);
-    $("question").textContent = "Pixel is trying to recall the meaning of “" + concept.word + "”.";
-    pixelRecall(concept, options);
-    await delay(1200);
-  }
-  state.running = false;
-  button.disabled = false;
-  button.textContent = "Start Learning Again";
-  $("next-question").disabled = false;
-  showWord();
-  $("question").textContent = "Pixel finished this learning session!";
-  $("feedback").textContent = "Pixel checked all the words in its saved vocabulary. This is a saved-word lookup demo, not yet a trained model that learns new meanings from experience.";
-  $("feedback").className = "feedback good";
-  $("next-question").textContent = "Start over";
+function askPixel() {
+  if (!state.model) { $("ask-result").textContent = "Train Pixel first."; return; }
+  const text = $("ask-text").value.trim();
+  if (!text) { $("ask-result").textContent = "Type a sentence for Pixel to classify."; return; }
+  const result = predict(text);
+  const top = result[0];
+  const word = state.concepts.find(c => c.id === top.id)?.word || top.id;
+  $("ask-result").textContent = "Pixel's best guess: " + word + " (" + Math.round(top.probability * 100) + "% model confidence).";
+  $("ask-result").className = "feedback good";
+}
+function teachPixel() {
+  const text = $("ask-text").value.trim();
+  const label = $("teach-label").value;
+  if (!text) { $("ask-result").textContent = "Type an example first, then choose what it means."; return; }
+  state.corrections.push({ text, label });
+  save();
+  trainModel();
+  $("ask-result").textContent = "Pixel learned one new labeled example for “" + (state.concepts.find(c => c.id === label)?.word || label) + "”. Try asking it again!";
+  $("ask-result").className = "feedback good";
 }
 function move(n) {
-  if (state.running) return;
   state.index = Math.max(0, Math.min(state.concepts.length - 1, state.index + n));
   showWord();
-  prepareQuiz();
-  $("let-pixel-answer").textContent = "Start Learning";
-  $("next-question").textContent = "Start Learning";
 }
 async function init() {
   load();
@@ -144,26 +161,23 @@ async function init() {
     if (!response.ok) throw new Error("Vocabulary file could not be loaded.");
     state.concepts = (await response.json()).concepts || [];
     if (!state.concepts.length) throw new Error("No vocabulary entries found.");
-    $("stat-correct").parentElement.querySelector("span").textContent = "Pixel recalls";
-    $("stat-accuracy").parentElement.querySelector("span").textContent = "Recall checks";
+    $("teach-label").replaceChildren(...state.concepts.map(c => {
+      const option = document.createElement("option");
+      option.value = c.id; option.textContent = c.word; return option;
+    }));
     showWord();
-    prepareQuiz();
-    progress();
-    $("let-pixel-answer").onclick = startLearning;
+    updateStats();
+    $("train-button").onclick = trainModel;
+    $("test-button").onclick = nextTest;
+    $("ask-button").onclick = askPixel;
+    $("teach-button").onclick = teachPixel;
     $("previous").onclick = () => move(-1);
     $("next").onclick = () => move(1);
-    $("next-question").onclick = () => {
-      if (state.running) return;
-      state.index = 0;
-      showWord();
-      prepareQuiz();
-      $("let-pixel-answer").textContent = "Start Learning";
-      $("next-question").textContent = "Start Learning";
-    };
+    trainModel();
   } catch (error) {
     $("word").textContent = "Could not load vocabulary";
     $("definition").textContent = error.message;
-    $("feedback").textContent = "Open this project through GitHub Pages or a web server, not as a local file.";
+    $("model-status").textContent = "Open this project through GitHub Pages or a web server, not as a local file.";
   }
 }
 init();
