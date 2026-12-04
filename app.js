@@ -165,7 +165,7 @@ function showWord() {
   $("part-of-speech").textContent = (c.part_of_speech || "word").toUpperCase();
   $("definition").textContent = c.definitions?.[0] || "Definition coming soon.";
   $("example").textContent = c.examples?.[0] || "";
-  const icons = { apple:"🍎", dog:"🐕", bicycle:"🚲", chair:"🪑", red:"🟥", blue:"🟦", run:"🏃", happiness:"😊" };
+  const icons = { apple:"🍎", dog:"🐕", bicycle:"🚲", chair:"🪑", red:"🟥", blue:"🟦", run:"🏃", happiness:"😊", cat:"🐈", bird:"🐦", fish:"🐟", horse:"🐎", rabbit:"🐇", tree:"🌳", flower:"🌼", sun:"☀️", moon:"🌙", rain:"🌧️", cloud:"☁️", water:"💧", bread:"🍞", milk:"🥛", banana:"🍌", pizza:"🍕", table:"🪑", bed:"🛏️", door:"🚪", window:"🪟", book:"📘", phone:"📱", computer:"💻", ball:"⚽", car:"🚗", bus:"🚌", swim:"🏊", jump:"🦘", eat:"🍽️", drink:"🥤", sleep:"😴", laugh:"😂", cry:"😢", cold:"🧊", hot:"🔥", green:"🟩", yellow:"🟨", big:"🔠", small:"🔡", friendship:"🤝" };
   $("visual").textContent = icons[c.id] || "🧩";
   $("visual-note").textContent = "Training examples: " + (c.training_examples || []).length + " · Test examples: " + (c.test_examples || []).length;
   renderConnections(c);
