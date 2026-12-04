@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Pixel Dust",
+  "note": "Starter teaching examples only; this is not an exhaustive dictionary or a trained model.",
+  "concepts": [
+    {
+      "id": "apple",
+      "word": "apple",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A round fruit that grows on an apple tree."
+      ],
+      "examples": [
+        "I ate an apple."
+      ],
+      "visual_search_terms": [
+        "red apple",
+        "green apple",
+        "apple cut in half"
+      ],
+      "related": [
+        "fruit",
+        "food"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "dog",
+      "word": "dog",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A domesticated animal often kept as a companion."
+      ],
+      "examples": [
+        "The dog is running."
+      ],
+      "visual_search_terms": [
+        "dog standing",
+        "dog running",
+        "different dog breeds"
+      ],
+      "related": [
+        "animal",
+        "pet"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "bicycle",
+      "word": "bicycle",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A vehicle with two wheels that a person pedals."
+      ],
+      "examples": [
+        "She rides a bicycle."
+      ],
+      "visual_search_terms": [
+        "bicycle side view",
+        "person riding bicycle"
+      ],
+      "related": [
+        "vehicle",
+        "transport"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "chair",
+      "word": "chair",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A piece of furniture made for one person to sit on."
+      ],
+      "examples": [
+        "The book is on the chair."
+      ],
+      "visual_search_terms": [
+        "wooden chair",
+        "office chair",
+        "chair side view"
+      ],
+      "related": [
+        "furniture",
+        "sit"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "red",
+      "word": "red",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Having the color of a ripe tomato or a ruby."
+      ],
+      "examples": [
+        "The apple is red."
+      ],
+      "visual_search_terms": [
+        "red color swatch",
+        "red objects"
+      ],
+      "related": [
+        "color",
+        "blue"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "blue",
+      "word": "blue",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Having the color of a clear daytime sky."
+      ],
+      "examples": [
+        "The sky looks blue."
+      ],
+      "visual_search_terms": [
+        "blue color swatch",
+        "blue objects"
+      ],
+      "related": [
+        "color",
+        "red"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "run",
+      "word": "run",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To move quickly on foot."
+      ],
+      "examples": [
+        "The dog can run."
+      ],
+      "visual_search_terms": [
+        "person running",
+        "dog running"
+      ],
+      "related": [
+        "move",
+        "walk"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "happiness",
+      "word": "happiness",
+      "part_of_speech": "noun",
+      "definitions": [
+        "The feeling of being happy."
+      ],
+      "examples": [
+        "Seeing her friend brought happiness."
+      ],
+      "visual_search_terms": [],
+      "related": [
+        "emotion",
+        "joy"
+      ],
+      "difficulty": 2
+    }
+  ]
+}
