@@ -1,4 +1,4 @@
-const state={concepts:[],index:0,answered:false,stats:{},correct:0,attempts:0};
+const state={concepts:[],index:0,answered:false,options:[],stats:{},correct:0,attempts:0};
 const $=id=>document.getElementById(id);
 const icons={apple:"🍎",dog:"🐕",bicycle:"🚲",chair:"🪑",red:"🟥",blue:"🟦",run:"🏃",happiness:"😊"};
 const KEY="pixel-dust-wordlab-pixel-recall-v2";
@@ -11,7 +11,7 @@ function quiz(){
  state.answered=false;
  const c=state.concepts[state.index];
  $("question").textContent="Pixel's turn: which saved meaning belongs to “"+c.word+"”?";
- const opts=shuffle([c,...shuffle(state.concepts.filter(x=>x.id!==c.id)).slice(0,3)]);
+ const opts=shuffle([c,...shuffle(state.concepts.filter(x=>x.id!==c.id)).slice(0,3)]);\n state.options=opts;
  const choices=$("choices");choices.replaceChildren();
  opts.forEach(item=>{const card=document.createElement("div");card.className="choice";card.textContent=item.definitions?.[0]||item.word;card.dataset.conceptId=item.id;card.style.padding="12px 14px";card.style.borderRadius="12px";choices.appendChild(card)});
  $("feedback").className="feedback";
