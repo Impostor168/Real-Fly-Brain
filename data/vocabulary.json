@@ -1,7 +1,7 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "3.0.0",
   "project": "Pixel Dust",
-  "note": "Starter supervised-learning dataset with explicit concept relationships. Pixel's relationship map is a hand-labeled knowledge graph, not biological understanding.",
+  "note": "Expanded starter supervised-learning dataset with 48 concepts and explicit hand-labeled relationships. These labels and examples are training data, not biological understanding.",
   "concepts": [
     {
       "id": "apple",
@@ -353,6 +353,1406 @@
         {
           "type": "opposite of",
           "target": "sadness"
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "word": "cat",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A small domesticated animal that often meows."
+      ],
+      "examples": [
+        "A kitten curled up on the sofa."
+      ],
+      "visual_search_terms": [
+        "cat"
+      ],
+      "related": [
+        "is a",
+        "animal"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "A kitten curled up on the sofa.",
+        "A whiskered pet purred beside its owner.",
+        "This feline meowed for its dinner.",
+        "The house pet chased a toy mouse."
+      ],
+      "test_examples": [
+        "A whiskered pet purred beside its owner.",
+        "The house pet chased a toy mouse."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "animal"
+        }
+      ]
+    },
+    {
+      "id": "bird",
+      "word": "bird",
+      "part_of_speech": "noun",
+      "definitions": [
+        "An animal with feathers, wings, and a beak."
+      ],
+      "examples": [
+        "A robin perched on the branch."
+      ],
+      "visual_search_terms": [
+        "bird"
+      ],
+      "related": [
+        "is a",
+        "animal"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "A robin perched on the branch.",
+        "The feathered animal chirped in the tree.",
+        "A sparrow flew over the garden.",
+        "The small creature built a nest for its eggs."
+      ],
+      "test_examples": [
+        "The feathered animal chirped in the tree.",
+        "The small creature built a nest for its eggs."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "animal"
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "word": "fish",
+      "part_of_speech": "noun",
+      "definitions": [
+        "An animal that lives in water and breathes through gills."
+      ],
+      "examples": [
+        "A goldfish swam around its tank."
+      ],
+      "visual_search_terms": [
+        "fish"
+      ],
+      "related": [
+        "lives in",
+        "water"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "A goldfish swam around its tank.",
+        "The underwater animal has fins and scales.",
+        "A trout moved through the river.",
+        "The sea creature swam beneath the boat."
+      ],
+      "test_examples": [
+        "The underwater animal has fins and scales.",
+        "The sea creature swam beneath the boat."
+      ],
+      "connections": [
+        {
+          "type": "lives in",
+          "target": "water"
+        }
+      ]
+    },
+    {
+      "id": "horse",
+      "word": "horse",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A large animal that people can ride."
+      ],
+      "examples": [
+        "The horse trotted across the field."
+      ],
+      "visual_search_terms": [
+        "horse"
+      ],
+      "related": [
+        "is a",
+        "animal"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The horse trotted across the field.",
+        "A pony is a smaller kind of this animal.",
+        "The mare galloped around the paddock.",
+        "The rider climbed onto the animal's saddle."
+      ],
+      "test_examples": [
+        "A pony is a smaller kind of this animal.",
+        "The rider climbed onto the animal's saddle."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "animal"
+        }
+      ]
+    },
+    {
+      "id": "rabbit",
+      "word": "rabbit",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A small mammal with long ears that hops."
+      ],
+      "examples": [
+        "The rabbit nibbled a carrot."
+      ],
+      "visual_search_terms": [
+        "rabbit"
+      ],
+      "related": [
+        "is a",
+        "animal"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The rabbit nibbled a carrot.",
+        "A bunny hopped into its burrow.",
+        "The long-eared animal bounced across the grass.",
+        "A hare has powerful back legs for hopping."
+      ],
+      "test_examples": [
+        "A bunny hopped into its burrow.",
+        "A hare has powerful back legs for hopping."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "animal"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "word": "tree",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A tall plant with a trunk, branches, and leaves."
+      ],
+      "examples": [
+        "The oak tree shaded the yard."
+      ],
+      "visual_search_terms": [
+        "tree"
+      ],
+      "related": [
+        "is a",
+        "plant"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The oak tree shaded the yard.",
+        "A tree has roots under the ground.",
+        "Birds nested among the branches.",
+        "The tall plant grew new leaves in spring."
+      ],
+      "test_examples": [
+        "A tree has roots under the ground.",
+        "The tall plant grew new leaves in spring."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "plant"
+        }
+      ]
+    },
+    {
+      "id": "flower",
+      "word": "flower",
+      "part_of_speech": "noun",
+      "definitions": [
+        "The colorful part of a plant that can produce seeds."
+      ],
+      "examples": [
+        "A yellow flower bloomed in the garden."
+      ],
+      "visual_search_terms": [
+        "flower"
+      ],
+      "related": [
+        "is part of",
+        "plant"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "A yellow flower bloomed in the garden.",
+        "The blossom smelled sweet.",
+        "Petals opened toward the sunlight.",
+        "A rose is a kind of flowering plant."
+      ],
+      "test_examples": [
+        "The blossom smelled sweet.",
+        "A rose is a kind of flowering plant."
+      ],
+      "connections": [
+        {
+          "type": "is part of",
+          "target": "plant"
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "word": "sun",
+      "part_of_speech": "noun",
+      "definitions": [
+        "The star that gives Earth light and warmth."
+      ],
+      "examples": [
+        "The sun rose above the hills."
+      ],
+      "visual_search_terms": [
+        "sun"
+      ],
+      "related": [
+        "is a",
+        "star"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The sun rose above the hills.",
+        "Daylight filled the bright sky.",
+        "Our planet receives heat from this star.",
+        "The sunny afternoon felt warm."
+      ],
+      "test_examples": [
+        "Daylight filled the bright sky.",
+        "The sunny afternoon felt warm."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "star"
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "word": "moon",
+      "part_of_speech": "noun",
+      "definitions": [
+        "The natural object that orbits Earth."
+      ],
+      "examples": [
+        "The moon shone in the night sky."
+      ],
+      "visual_search_terms": [
+        "moon"
+      ],
+      "related": [
+        "orbits",
+        "Earth"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The moon shone in the night sky.",
+        "A crescent appeared above the rooftops.",
+        "Earth's natural satellite looked bright.",
+        "The full moon rose after sunset."
+      ],
+      "test_examples": [
+        "A crescent appeared above the rooftops.",
+        "The full moon rose after sunset."
+      ],
+      "connections": [
+        {
+          "type": "orbits",
+          "target": "Earth"
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "word": "rain",
+      "part_of_speech": "noun",
+      "definitions": [
+        "Water that falls from clouds."
+      ],
+      "examples": [
+        "Rain tapped against the window."
+      ],
+      "visual_search_terms": [
+        "rain"
+      ],
+      "related": [
+        "is a",
+        "weather"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "Rain tapped against the window.",
+        "Raindrops splashed into puddles.",
+        "A shower soaked the sidewalk.",
+        "Water fell from the gray clouds."
+      ],
+      "test_examples": [
+        "Raindrops splashed into puddles.",
+        "Water fell from the gray clouds."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "weather"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "word": "cloud",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A visible mass of tiny water drops or ice in the sky."
+      ],
+      "examples": [
+        "A fluffy cloud drifted overhead."
+      ],
+      "visual_search_terms": [
+        "cloud"
+      ],
+      "related": [
+        "can bring",
+        "rain"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "A fluffy cloud drifted overhead.",
+        "Dark clouds gathered before the storm.",
+        "A white puff floated across the blue sky.",
+        "The cloud covered the bright sun."
+      ],
+      "test_examples": [
+        "Dark clouds gathered before the storm.",
+        "The cloud covered the bright sun."
+      ],
+      "connections": [
+        {
+          "type": "can bring",
+          "target": "rain"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "word": "water",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A clear liquid needed by living things."
+      ],
+      "examples": [
+        "The glass was filled with water."
+      ],
+      "visual_search_terms": [
+        "water"
+      ],
+      "related": [
+        "is a",
+        "liquid"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The glass was filled with water.",
+        "People drink this liquid when thirsty.",
+        "A stream carried fresh water downhill.",
+        "The clear liquid splashed into the sink."
+      ],
+      "test_examples": [
+        "People drink this liquid when thirsty.",
+        "The clear liquid splashed into the sink."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "liquid"
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "word": "bread",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A food made from flour and baked dough."
+      ],
+      "examples": [
+        "The baker sliced a loaf of bread."
+      ],
+      "visual_search_terms": [
+        "bread"
+      ],
+      "related": [
+        "is a",
+        "food"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The baker sliced a loaf of bread.",
+        "Toast is made from a slice of this food.",
+        "The sandwich used two pieces of wheat loaf.",
+        "Fresh dough became a golden baked loaf."
+      ],
+      "test_examples": [
+        "Toast is made from a slice of this food.",
+        "Fresh dough became a golden baked loaf."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "food"
+        }
+      ]
+    },
+    {
+      "id": "milk",
+      "word": "milk",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A white drink produced by mammals."
+      ],
+      "examples": [
+        "She poured milk into the cereal."
+      ],
+      "visual_search_terms": [
+        "milk"
+      ],
+      "related": [
+        "is a",
+        "drink"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "She poured milk into the cereal.",
+        "The white drink came in a carton.",
+        "A glass of dairy drink stood on the table.",
+        "The recipe needed a cup of milk."
+      ],
+      "test_examples": [
+        "The white drink came in a carton.",
+        "The recipe needed a cup of milk."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "drink"
+        }
+      ]
+    },
+    {
+      "id": "banana",
+      "word": "banana",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A long curved fruit with a peel."
+      ],
+      "examples": [
+        "He peeled a ripe banana."
+      ],
+      "visual_search_terms": [
+        "banana"
+      ],
+      "related": [
+        "is a",
+        "fruit"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "He peeled a ripe banana.",
+        "The yellow fruit went into the smoothie.",
+        "Monkeys are often shown holding this curved fruit.",
+        "She packed a banana for a snack."
+      ],
+      "test_examples": [
+        "The yellow fruit went into the smoothie.",
+        "She packed a banana for a snack."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "fruit"
+        }
+      ]
+    },
+    {
+      "id": "pizza",
+      "word": "pizza",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A baked dish with dough, sauce, and toppings."
+      ],
+      "examples": [
+        "The pizza had cheese and tomato sauce."
+      ],
+      "visual_search_terms": [
+        "pizza"
+      ],
+      "related": [
+        "is a",
+        "food"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The pizza had cheese and tomato sauce.",
+        "A round slice of the Italian dish was hot.",
+        "They shared a pepperoni pie for dinner.",
+        "The baked meal had a crispy crust."
+      ],
+      "test_examples": [
+        "A round slice of the Italian dish was hot.",
+        "The baked meal had a crispy crust."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "food"
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "word": "table",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A piece of furniture with a flat top."
+      ],
+      "examples": [
+        "The book rested on the table."
+      ],
+      "visual_search_terms": [
+        "table"
+      ],
+      "related": [
+        "is a",
+        "furniture"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The book rested on the table.",
+        "Dinner plates were placed on the wooden surface.",
+        "A desk is a type of table.",
+        "The family gathered around the furniture."
+      ],
+      "test_examples": [
+        "Dinner plates were placed on the wooden surface.",
+        "The family gathered around the furniture."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "furniture"
+        }
+      ]
+    },
+    {
+      "id": "bed",
+      "word": "bed",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A piece of furniture used for sleeping."
+      ],
+      "examples": [
+        "The pillow sat on the bed."
+      ],
+      "visual_search_terms": [
+        "bed"
+      ],
+      "related": [
+        "used for",
+        "sleeping"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The pillow sat on the bed.",
+        "She climbed under the blanket to sleep.",
+        "A mattress rested on the bedroom frame.",
+        "The tired child went to bed early."
+      ],
+      "test_examples": [
+        "She climbed under the blanket to sleep.",
+        "The tired child went to bed early."
+      ],
+      "connections": [
+        {
+          "type": "used for",
+          "target": "sleeping"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "word": "door",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A movable panel used to open or close an entrance."
+      ],
+      "examples": [
+        "He opened the front door."
+      ],
+      "visual_search_terms": [
+        "door"
+      ],
+      "related": [
+        "is part of",
+        "building"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "He opened the front door.",
+        "The wooden panel shut with a click.",
+        "She knocked before entering the room.",
+        "The entrance was blocked by a closed door."
+      ],
+      "test_examples": [
+        "The wooden panel shut with a click.",
+        "The entrance was blocked by a closed door."
+      ],
+      "connections": [
+        {
+          "type": "is part of",
+          "target": "building"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "word": "window",
+      "part_of_speech": "noun",
+      "definitions": [
+        "An opening in a wall, usually covered with glass."
+      ],
+      "examples": [
+        "Sunlight came through the window."
+      ],
+      "visual_search_terms": [
+        "window"
+      ],
+      "related": [
+        "lets in",
+        "light"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "Sunlight came through the window.",
+        "She looked outside through the glass pane.",
+        "The room had a large window beside the desk.",
+        "He opened the window to let in fresh air."
+      ],
+      "test_examples": [
+        "She looked outside through the glass pane.",
+        "He opened the window to let in fresh air."
+      ],
+      "connections": [
+        {
+          "type": "lets in",
+          "target": "light"
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "word": "book",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A set of written or printed pages bound together."
+      ],
+      "examples": [
+        "She read a book before bed."
+      ],
+      "visual_search_terms": [
+        "book"
+      ],
+      "related": [
+        "contains",
+        "pages"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "She read a book before bed.",
+        "The novel had a colorful cover.",
+        "He turned to the next page of the story.",
+        "The library lent her a book."
+      ],
+      "test_examples": [
+        "The novel had a colorful cover.",
+        "The library lent her a book."
+      ],
+      "connections": [
+        {
+          "type": "contains",
+          "target": "pages"
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "word": "phone",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A device used to make calls and communicate."
+      ],
+      "examples": [
+        "He answered the phone."
+      ],
+      "visual_search_terms": [
+        "phone"
+      ],
+      "related": [
+        "used for",
+        "communication"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "He answered the phone.",
+        "The mobile device rang in her pocket.",
+        "She sent a message from her smartphone.",
+        "The device let them call each other."
+      ],
+      "test_examples": [
+        "The mobile device rang in her pocket.",
+        "The device let them call each other."
+      ],
+      "connections": [
+        {
+          "type": "used for",
+          "target": "communication"
+        }
+      ]
+    },
+    {
+      "id": "computer",
+      "word": "computer",
+      "part_of_speech": "noun",
+      "definitions": [
+        "An electronic device that processes information."
+      ],
+      "examples": [
+        "The computer displayed a new document."
+      ],
+      "visual_search_terms": [
+        "computer"
+      ],
+      "related": [
+        "is a",
+        "device"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The computer displayed a new document.",
+        "She typed on the keyboard at her desk.",
+        "The laptop ran a learning program.",
+        "The electronic machine processed the data."
+      ],
+      "test_examples": [
+        "She typed on the keyboard at her desk.",
+        "The electronic machine processed the data."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "device"
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "word": "ball",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A round object used in many games and sports."
+      ],
+      "examples": [
+        "The child kicked the ball across the field."
+      ],
+      "visual_search_terms": [
+        "ball"
+      ],
+      "related": [
+        "used for",
+        "games"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The child kicked the ball across the field.",
+        "A basketball bounced on the court.",
+        "The round toy rolled under the couch.",
+        "The players passed the ball to each other."
+      ],
+      "test_examples": [
+        "A basketball bounced on the court.",
+        "The players passed the ball to each other."
+      ],
+      "connections": [
+        {
+          "type": "used for",
+          "target": "games"
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "word": "car",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A road vehicle that usually has four wheels."
+      ],
+      "examples": [
+        "The car stopped at the traffic light."
+      ],
+      "visual_search_terms": [
+        "car"
+      ],
+      "related": [
+        "is a",
+        "vehicle"
+      ],
+      "difficulty": 1,
+      "training_examples": [
+        "The car stopped at the traffic light.",
+        "A driver parked the vehicle near the store.",
+        "The family traveled in a small automobile.",
+        "The engine started and the car moved away."
+      ],
+      "test_examples": [
+        "A driver parked the vehicle near the store.",
+        "The engine started and the car moved away."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "vehicle"
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "word": "bus",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A large road vehicle that carries many passengers."
+      ],
+      "examples": [
+        "The bus stopped beside the school."
+      ],
+      "visual_search_terms": [
+        "bus"
+      ],
+      "related": [
+        "is a",
+        "vehicle"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The bus stopped beside the school.",
+        "Passengers climbed aboard the city vehicle.",
+        "The yellow school bus carried children.",
+        "She waited at the bus stop."
+      ],
+      "test_examples": [
+        "Passengers climbed aboard the city vehicle.",
+        "She waited at the bus stop."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "vehicle"
+        }
+      ]
+    },
+    {
+      "id": "swim",
+      "word": "swim",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To move through water using the body."
+      ],
+      "examples": [
+        "The child learned to swim in the pool."
+      ],
+      "visual_search_terms": [
+        "swim"
+      ],
+      "related": [
+        "is a",
+        "action"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The child learned to swim in the pool.",
+        "Fish swim through the water.",
+        "She paddled across the lake.",
+        "The athlete moved through the pool using strokes."
+      ],
+      "test_examples": [
+        "Fish swim through the water.",
+        "The athlete moved through the pool using strokes."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "action"
+        }
+      ]
+    },
+    {
+      "id": "jump",
+      "word": "jump",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To push yourself off a surface into the air."
+      ],
+      "examples": [
+        "The dog can jump over the small fence."
+      ],
+      "visual_search_terms": [
+        "jump"
+      ],
+      "related": [
+        "is a",
+        "action"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The dog can jump over the small fence.",
+        "The athlete leaped above the bar.",
+        "The frog sprang onto a lily pad.",
+        "She bounced off the ground with both feet."
+      ],
+      "test_examples": [
+        "The athlete leaped above the bar.",
+        "She bounced off the ground with both feet."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "action"
+        }
+      ]
+    },
+    {
+      "id": "eat",
+      "word": "eat",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To take food into the body through the mouth."
+      ],
+      "examples": [
+        "The child will eat an apple."
+      ],
+      "visual_search_terms": [
+        "eat"
+      ],
+      "related": [
+        "is a",
+        "action"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The child will eat an apple.",
+        "They had dinner at the kitchen table.",
+        "The puppy chewed its food.",
+        "She took a bite of the sandwich."
+      ],
+      "test_examples": [
+        "They had dinner at the kitchen table.",
+        "She took a bite of the sandwich."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "action"
+        }
+      ]
+    },
+    {
+      "id": "drink",
+      "word": "drink",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To swallow a liquid."
+      ],
+      "examples": [
+        "He drank a glass of water."
+      ],
+      "visual_search_terms": [
+        "drink"
+      ],
+      "related": [
+        "is a",
+        "action"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "He drank a glass of water.",
+        "The thirsty runner took a sip.",
+        "She sipped juice through a straw.",
+        "The baby swallowed some milk."
+      ],
+      "test_examples": [
+        "The thirsty runner took a sip.",
+        "The baby swallowed some milk."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "action"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "word": "sleep",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To rest with the mind and body inactive."
+      ],
+      "examples": [
+        "The baby will sleep in the crib."
+      ],
+      "visual_search_terms": [
+        "sleep"
+      ],
+      "related": [
+        "is a",
+        "action"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The baby will sleep in the crib.",
+        "The tired dog dozed on its blanket.",
+        "She rested through the night.",
+        "After a long day, he went to sleep."
+      ],
+      "test_examples": [
+        "The tired dog dozed on its blanket.",
+        "After a long day, he went to sleep."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "action"
+        }
+      ]
+    },
+    {
+      "id": "laugh",
+      "word": "laugh",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To make sounds that show amusement."
+      ],
+      "examples": [
+        "The funny joke made everyone laugh."
+      ],
+      "visual_search_terms": [
+        "laugh"
+      ],
+      "related": [
+        "is a",
+        "action"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The funny joke made everyone laugh.",
+        "The audience giggled at the silly scene.",
+        "She chuckled when the puppy rolled over.",
+        "His joke made his friends laugh out loud."
+      ],
+      "test_examples": [
+        "The audience giggled at the silly scene.",
+        "His joke made his friends laugh out loud."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "action"
+        }
+      ]
+    },
+    {
+      "id": "cry",
+      "word": "cry",
+      "part_of_speech": "verb",
+      "definitions": [
+        "To shed tears, often because of strong feelings."
+      ],
+      "examples": [
+        "The sad movie made him cry."
+      ],
+      "visual_search_terms": [
+        "cry"
+      ],
+      "related": [
+        "is a",
+        "action"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The sad movie made him cry.",
+        "Tears rolled down her cheeks.",
+        "The child wept after losing a toy.",
+        "She began to sob during the emotional story."
+      ],
+      "test_examples": [
+        "Tears rolled down her cheeks.",
+        "She began to sob during the emotional story."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "action"
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "word": "cold",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Having a low temperature."
+      ],
+      "examples": [
+        "The ice felt cold to the touch."
+      ],
+      "visual_search_terms": [
+        "cold"
+      ],
+      "related": [
+        "contrasts with",
+        "hot"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The ice felt cold to the touch.",
+        "A chilly wind blew across the yard.",
+        "The water was very cool.",
+        "He wore a coat on the frosty morning."
+      ],
+      "test_examples": [
+        "A chilly wind blew across the yard.",
+        "He wore a coat on the frosty morning."
+      ],
+      "connections": [
+        {
+          "type": "contrasts with",
+          "target": "hot"
+        }
+      ]
+    },
+    {
+      "id": "hot",
+      "word": "hot",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Having a high temperature."
+      ],
+      "examples": [
+        "The soup was too hot to sip."
+      ],
+      "visual_search_terms": [
+        "hot"
+      ],
+      "related": [
+        "contrasts with",
+        "cold"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The soup was too hot to sip.",
+        "The summer afternoon felt warm.",
+        "Steam rose from the hot tea.",
+        "The pavement felt very warm in the sun."
+      ],
+      "test_examples": [
+        "The summer afternoon felt warm.",
+        "The pavement felt very warm in the sun."
+      ],
+      "connections": [
+        {
+          "type": "contrasts with",
+          "target": "cold"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "word": "green",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Having the color of grass or many leaves."
+      ],
+      "examples": [
+        "The green leaf fell from the tree."
+      ],
+      "visual_search_terms": [
+        "green"
+      ],
+      "related": [
+        "is a",
+        "color"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The green leaf fell from the tree.",
+        "A bright emerald has this color.",
+        "The frog was sitting on a green lily pad.",
+        "The grass looked bright after the rain."
+      ],
+      "test_examples": [
+        "A bright emerald has this color.",
+        "The grass looked bright after the rain."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "color"
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "word": "yellow",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Having the color of a ripe lemon or sunflower."
+      ],
+      "examples": [
+        "The yellow bus stopped outside."
+      ],
+      "visual_search_terms": [
+        "yellow"
+      ],
+      "related": [
+        "is a",
+        "color"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The yellow bus stopped outside.",
+        "A sunflower has bright golden petals.",
+        "The banana turned yellow as it ripened.",
+        "The chick had soft yellow feathers."
+      ],
+      "test_examples": [
+        "A sunflower has bright golden petals.",
+        "The chick had soft yellow feathers."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "color"
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "word": "big",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Large in size."
+      ],
+      "examples": [
+        "The elephant is a big animal."
+      ],
+      "visual_search_terms": [
+        "big"
+      ],
+      "related": [
+        "contrasts with",
+        "small"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The elephant is a big animal.",
+        "A huge box would not fit in the car.",
+        "The giant tree towered over the house.",
+        "The large backpack held many books."
+      ],
+      "test_examples": [
+        "A huge box would not fit in the car.",
+        "The large backpack held many books."
+      ],
+      "connections": [
+        {
+          "type": "contrasts with",
+          "target": "small"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "word": "small",
+      "part_of_speech": "adjective",
+      "definitions": [
+        "Little in size."
+      ],
+      "examples": [
+        "The tiny ant crossed the path."
+      ],
+      "visual_search_terms": [
+        "small"
+      ],
+      "related": [
+        "contrasts with",
+        "big"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "The tiny ant crossed the path.",
+        "A little kitten slept in the basket.",
+        "The small button was hard to see.",
+        "The miniature toy fit in her hand."
+      ],
+      "test_examples": [
+        "A little kitten slept in the basket.",
+        "The miniature toy fit in her hand."
+      ],
+      "connections": [
+        {
+          "type": "contrasts with",
+          "target": "big"
+        }
+      ]
+    },
+    {
+      "id": "friendship",
+      "word": "friendship",
+      "part_of_speech": "noun",
+      "definitions": [
+        "A caring relationship between friends."
+      ],
+      "examples": [
+        "Their friendship grew over many years."
+      ],
+      "visual_search_terms": [
+        "friendship"
+      ],
+      "related": [
+        "is a",
+        "relationship"
+      ],
+      "difficulty": 2,
+      "training_examples": [
+        "Their friendship grew over many years.",
+        "Good friends help and support each other.",
+        "The two classmates shared a strong bond.",
+        "Trust and kindness helped their friendship last."
+      ],
+      "test_examples": [
+        "Good friends help and support each other.",
+        "Trust and kindness helped their friendship last."
+      ],
+      "connections": [
+        {
+          "type": "is a",
+          "target": "relationship"
         }
       ]
     }
